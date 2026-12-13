@@ -3412,6 +3412,197 @@ addCategory("🧭", "أعلام ودول ٣", [
             }
         }
 
+const FLAG_ISO = {
+            Flag_of_Morocco:'ma', Flag_of_Egypt:'eg', Flag_of_Saudi_Arabia:'sa', Flag_of_Algeria:'dz', Flag_of_Tunisia:'tn',
+            Flag_of_Palestine:'ps', Flag_of_Jordan:'jo', Flag_of_the_United_Arab_Emirates:'ae', Flag_of_Qatar:'qa', Flag_of_Turkey:'tr',
+            Flag_of_France:'fr', Flag_of_Spain:'es', Flag_of_Italy:'it', Flag_of_Germany:'de', Flag_of_the_United_Kingdom:'gb',
+            Flag_of_Switzerland:'ch', Flag_of_Norway:'no', Flag_of_the_United_States:'us', Flag_of_Canada:'ca', Flag_of_Brazil:'br',
+            Flag_of_Argentina:'ar', Flag_of_Japan:'jp', Flag_of_South_Korea:'kr', Flag_of_India:'in', Flag_of_Australia:'au',
+            Flag_of_China:'cn', Flag_of_Portugal:'pt', Flag_of_Greece:'gr', Flag_of_Sweden:'se', Flag_of_the_Netherlands:'nl',
+            Flag_of_Belgium:'be', Flag_of_Austria:'at', Flag_of_Poland:'pl', Flag_of_Ireland:'ie', Flag_of_Mexico:'mx',
+            Flag_of_South_Africa:'za', Flag_of_Senegal:'sn', Flag_of_Nigeria:'ng', Flag_of_Kenya:'ke', Flag_of_Lebanon:'lb',
+            Flag_of_Iraq:'iq', Flag_of_Oman:'om', Flag_of_Kuwait:'kw', Flag_of_Mauritania:'mr', Flag_of_Malaysia:'my',
+            Flag_of_Indonesia:'id', Flag_of_Thailand:'th', Flag_of_New_Zealand:'nz', Flag_of_Peru:'pe', Flag_of_Iceland:'is',
+            Flag_of_Denmark:'dk', Flag_of_Finland:'fi', Flag_of_Colombia:'co', Flag_of_Chile:'cl', Flag_of_Vietnam:'vn',
+            Flag_of_Ghana:'gh', Flag_of_Sudan:'sd', Flag_of_Syria:'sy', Flag_of_Yemen:'ye', Flag_of_Libya:'ly',
+            Flag_of_Bahrain:'bh', Flag_of_Ivory_Coast:'ci', Flag_of_Cameroon:'cm', Flag_of_Ethiopia:'et', Flag_of_Tanzania:'tz',
+            Flag_of_Pakistan:'pk', Flag_of_the_Philippines:'ph', Flag_of_Singapore:'sg', Flag_of_Croatia:'hr', Flag_of_the_Czech_Republic:'cz',
+            Flag_of_Hungary:'hu', Flag_of_Romania:'ro', Flag_of_Ukraine:'ua', Flag_of_Russia:'ru', Flag_of_Cuba:'cu',
+            Flag_of_Somalia:'so', Flag_of_Djibouti:'dj', Flag_of_the_Comoros:'km', Flag_of_Bangladesh:'bd', Flag_of_Sri_Lanka:'lk',
+            Flag_of_Nepal:'np', Flag_of_the_Maldives:'mv', Flag_of_Kazakhstan:'kz', Flag_of_Uzbekistan:'uz', Flag_of_Azerbaijan:'az',
+            'Flag_of_Georgia_(country)':'ge', Flag_of_Bosnia_and_Herzegovina:'ba', Flag_of_Albania:'al', Flag_of_Bulgaria:'bg', Flag_of_Serbia:'rs',
+            Flag_of_Slovenia:'si', Flag_of_Malta:'mt', Flag_of_Cyprus:'cy', Flag_of_Madagascar:'mg', Flag_of_Rwanda:'rw',
+            Flag_of_Mali:'ml', Flag_of_Uruguay:'uy', Flag_of_Ecuador:'ec', Flag_of_Jamaica:'jm', Flag_of_Costa_Rica:'cr'
+        };
+
+        const CAT_FALLBACK_SVG = {
+            '🐾':'paw-prints', '🌌':'milky-way', '🍎':'red-apple', '🏠':'house', '🧰':'toolbox',
+            '👔':'necktie', '✈️':'airplane', '🎓':'graduation-cap', '🏙️':'cityscape', '❤️':'red-heart',
+            '⚽':'soccer-ball', '✨':'sparkles', '🌿':'herb', '🎨':'artist-palette', '🌾':'sheaf-of-rice',
+            '⚡':'high-voltage', '💫':'dizzy', '🏛️':'classical-building', '💼':'briefcase', '🌊':'water-wave',
+            '🦁':'lion', '🦅':'eagle', '🍇':'grapes', '🥐':'croissant', '🌸':'cherry-blossom',
+            '🍳':'cooking', '🕌':'mosque', '🔬':'microscope', '💻':'laptop', '👷':'construction-worker',
+            '🧬':'dna', '🏆':'trophy', '🎵':'musical-notes', '🗺️':'world-map', '💎':'gem-stone',
+            '⛵':'sailboat', '🌳':'deciduous-tree', '🧸':'teddy-bear', '🧵':'thread', '⏳':'hourglass-done',
+            '🦋':'butterfly', '🦜':'parrot', '🍲':'pot-of-food', '🍑':'peach', '🛋️':'couch-and-lamp',
+            '🔧':'wrench', '🩺':'stethoscope', '🪐':'ringed-planet', '🏰':'castle', '🌦️':'sun-behind-rain-cloud',
+            '🧑‍🔬':'scientist', '📡':'satellite-antenna', '⚙️':'gear', '👘':'kimono', '🎻':'violin',
+            '⛺':'tent', '📏':'straight-ruler', '📊':'bar-chart', '📚':'books', '🌟':'glowing-star',
+            '🗼':'tokyo-tower', '🎬':'clapper-board', '🍰':'shortcake', '🦎':'lizard', '🚂':'locomotive',
+            '🌱':'seedling', '🔭':'telescope', '🏺':'amphora', '🧪':'test-tube', '🚢':'ship',
+            '🏟️':'stadium', '☕':'hot-beverage', '📜':'scroll', '🔋':'battery', '🏥':'hospital',
+            '🎭':'performing-arts', '🐚':'spiral-shell', '🤖':'robot', '🌍':'globe-showing-europe-africa',
+            '🌐':'globe-with-meridians', '🧭':'compass', '🚩':'triangular-flag', '🌆':'cityscape-at-dusk', '💵':'dollar-banknote'
+        };
+
+        const COLOR_SETS = 'fluent-emoji,noto,flat-color-icons,icon-park';
+        const LINE_SETS  = 'healthicons,tabler,mdi,lucide';
+        const SET_SCORE  = { 'fluent-emoji': 45, 'noto': 38, 'flat-color-icons': 32, 'icon-park': 26, 'healthicons': 16, 'tabler': 13, 'mdi': 11, 'lucide': 10 };
+        const MONO_SETS  = new Set(['healthicons', 'tabler', 'mdi', 'lucide']);
+        const iconSearchCache = new Map();
+
+        function pickBestIcon(icons, query) {
+            if (!icons || !icons.length) return null;
+            const slug = query.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            const sing = slug.endsWith('s') && slug.length > 3 ? slug.slice(0, -1) : slug;
+            let best = null, bestScore = -999;
+
+            for (const full of icons) {
+                const [prefix, name] = full.split(':');
+                let score = SET_SCORE[prefix] || 5;
+                if (name === slug || name === sing) score += 110;
+                else if (name.startsWith(slug + '-') || name.endsWith('-' + slug)) score += 35;
+                else if (name.includes(slug)) score += 18;
+                if (/-(off|remove|minus|alert|error|broken|outline|slash|cancel)/.test(name)) score -= 24;
+                score -= Math.min(name.length, 30) * 0.4;
+                if (score > bestScore) { bestScore = score; best = { prefix, name }; }
+            }
+            return best;
+        }
+
+        async function queryIconify(query, prefixes) {
+            const key = `${prefixes}|${query.toLowerCase()}`;
+            if (iconSearchCache.has(key)) return iconSearchCache.get(key);
+            try {
+                const res = await fetch(`https://api.iconify.design/search?query=${encodeURIComponent(query)}&prefixes=${prefixes}&limit=12`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                const picked = pickBestIcon(data && data.icons, query);
+                iconSearchCache.set(key, picked);
+                return picked;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function iconToUrl(picked) {
+            const base = `https://api.iconify.design/${picked.prefix}/${picked.name}.svg`;
+            return MONO_SETS.has(picked.prefix) ? `${base}?color=%230f172a` : base;
+        }
+
+        function getCategoryFallbackUrl(index) {
+            const catIdx = Math.floor(index / ITEMS_PER_CATEGORY);
+            const ico = (vocabCategories[catIdx] && vocabCategories[catIdx][0]) || '✨';
+            const slug = CAT_FALLBACK_SVG[ico] || 'sparkles';
+            return `https://api.iconify.design/fluent-emoji/${slug}.svg`;
+        }
+
+        async function fetchWikiImageUrl(item, index = 0) {
+            if (item.customImg) return item.customImg;
+            if (item._fetchPromise) return item._fetchPromise;
+
+            item._fetchPromise = (async () => {
+                // 1. أعلام الدول بصيغة SVG مجانية (رخصة MIT)
+                const iso = FLAG_ISO[item.wikiTitle];
+                if (iso) {
+                    item._mediaKind = 'flag';
+                    item.customImg = `https://api.iconify.design/flag/${iso}-4x3.svg`;
+                    return item.customImg;
+                }
+
+                item._mediaKind = 'icon';
+                const cleanEn = (item.en || '').trim();
+                const words = cleanEn.split(/\s+/).filter(w => w.length > 2 && !/^(the|and|for|of|in|on|to)$/i.test(w));
+
+                // 2. البحث أولاً في الأيقونات الملونة المفتوحة المصدر (MIT / Apache 2.0)
+                let picked = await queryIconify(cleanEn, COLOR_SETS);
+                if (!picked) picked = await queryIconify(cleanEn, LINE_SETS);
+
+                // 3. عند المصطلحات المركّبة، نجرب الكلمة الأساسية الأخيرة ثم الأولى
+                if (!picked && words.length > 1) {
+                    const fallbackWords = [words[words.length - 1], words[0]];
+                    for (const w of fallbackWords) {
+                        picked = (await queryIconify(w, COLOR_SETS)) || (await queryIconify(w, LINE_SETS));
+                        if (picked) break;
+                    }
+                }
+
+                // 4. أيقونة المجال الاحتياطية لضمان عدم ترك البطاقة فارغة أبداً
+                const url = picked ? iconToUrl(picked) : getCategoryFallbackUrl(index);
+                item.customImg = url;
+                return url;
+            })().finally(() => { item._fetchPromise = null; });
+
+            return item._fetchPromise;
+        }
+
+        function showLoadedImage(url, kind = 'photo') {
+            cardImg.classList.toggle('is-icon', kind === 'icon');
+            cardImg.classList.toggle('is-flag', kind === 'flag');
+            cardImgBg.src = url;
+            cardImgBg.style.opacity = kind === 'icon' ? '0.22' : '1';
+            visualSide.classList.remove('is-loading');
+
+            cardImg.classList.remove('gentle-motion', 'loaded-sharp');
+            imgStage.classList.remove('sheen-run');
+            void cardImg.offsetWidth;
+            cardImg.classList.add('loaded-sharp', 'gentle-motion');
+            imgStage.classList.add('sheen-run');
+        }
+
+        async function loadWikiImage(item, index) {
+            if (item.customImg) {
+                cardImg.onload = null; cardImg.onerror = null;
+                cardImg.src = item.customImg;
+                showLoadedImage(item.customImg, item._mediaKind || 'photo');
+                return;
+            }
+            visualSide.classList.add('is-loading');
+            cardImg.classList.remove('loaded-sharp', 'gentle-motion', 'is-icon', 'is-flag');
+            imgStage.classList.remove('sheen-run');
+            cardImgBg.style.opacity = "0";
+
+            const url = await fetchWikiImageUrl(item, index);
+            if (currentIndex !== index) return;
+            if (url) {
+                cardImg.onload = () => { if (currentIndex === index) showLoadedImage(url, item._mediaKind || 'icon'); };
+                cardImg.onerror = () => {
+                    if (currentIndex === index) {
+                        const fallback = getCategoryFallbackUrl(index);
+                        if (cardImg.src !== fallback) {
+                            item.customImg = fallback;
+                            item._mediaKind = 'icon';
+                            cardImg.src = fallback;
+                        } else {
+                            visualSide.classList.remove('is-loading');
+                        }
+                    }
+                };
+                cardImg.src = url;
+            } else {
+                visualSide.classList.remove('is-loading');
+            }
+        }
+
+        function preloadUpcomingImages(index) {
+            for (let step = 1; step <= 2; step++) {
+                const nextIdx = (index + step) % vocabList.length;
+                const nextItem = vocabList[nextIdx];
+                if (!nextItem || nextItem.customImg) continue;
+                fetchWikiImageUrl(nextItem, nextIdx).then((url) => { if (url) { const preImg = new Image(); preImg.src = url; } });
+            }
+        }
+        
         function fitBannerTitle() {
             bannerText.style.fontSize = '';
             let size = parseFloat(getComputedStyle(bannerText).fontSize) || 14;
