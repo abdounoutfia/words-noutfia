@@ -267,6 +267,22 @@
             box-shadow: 0 12px 28px rgba(15, 23, 42, 0.38), 0 0 0 3px rgba(255, 255, 255, 0.18);
             opacity: 0; filter: blur(2.5px); transition: opacity 0.38s ease, filter 0.42s ease; will-change: transform, filter;
         }
+        .visual-side #cardImg.is-icon {
+            width: clamp(94px, 21vw, 156px);
+            height: clamp(94px, 21vw, 156px);
+            padding: clamp(14px, 2.8vw, 22px);
+            background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 100%);
+            border-radius: clamp(18px, 3vw, 26px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28), 0 0 0 5px rgba(255, 255, 255, 0.16);
+        }
+        .visual-side #cardImg.is-flag {
+            width: clamp(124px, 27vw, 196px);
+            height: auto;
+            padding: clamp(6px, 1.2vw, 10px);
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: clamp(10px, 1.8vw, 14px);
+        }
         .visual-side #cardImg.loaded-sharp { opacity: 1; filter: blur(0); }
         .visual-side #cardImg.gentle-motion { animation: gentleBreathe 12.5s ease-out forwards; }
         @keyframes gentleBreathe { 0% { transform: scale(0.95); } 100% { transform: scale(0.985); } }
@@ -3612,68 +3628,21 @@ addCategory("🧭", "أعلام ودول ٣", [
             reader.readAsDataURL(file);
         });
 
-        async function fetchWikiImageUrl(item) {
-            if (item.customImg) return item.customImg;
-            if (item._fetchPromise) return item._fetchPromise;
-            item._fetchPromise = fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiTitle)}`)
-                .then(res => (res.ok ? res.json() : null))
-                .then(data => {
-                    const url = data && ((data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source));
-                    if (url) item.customImg = url;
-                    return url || "";
-                })
-                .catch(() => "")
-                .finally(() => { item._fetchPromise = null; });
-            return item._fetchPromise;
+       .visual-side #cardImg.is-icon {
+            width: clamp(94px, 21vw, 156px);
+            height: clamp(94px, 21vw, 156px);
+            padding: clamp(14px, 2.8vw, 22px);
+            background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 100%);
+            border-radius: clamp(18px, 3vw, 26px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28), 0 0 0 5px rgba(255, 255, 255, 0.16);
         }
-
-        function showLoadedImage(url) {
-            cardImgBg.src = url;
-            cardImgBg.style.opacity = "1";
-            visualSide.classList.remove('is-loading');
-
-            cardImg.classList.remove('gentle-motion', 'loaded-sharp');
-            imgStage.classList.remove('sheen-run');
-            void cardImg.offsetWidth;
-            cardImg.classList.add('loaded-sharp', 'gentle-motion');
-            imgStage.classList.add('sheen-run');
-        }
-
-        async function loadWikiImage(item, index) {
-            if (item.customImg) {
-                cardImg.onload = null; cardImg.onerror = null;
-                cardImg.src = item.customImg;
-                showLoadedImage(item.customImg);
-                return;
-            }
-            visualSide.classList.add('is-loading');
-            cardImg.classList.remove('loaded-sharp', 'gentle-motion');
-            imgStage.classList.remove('sheen-run');
-            cardImgBg.style.opacity = "0";
-
-            const url = await fetchWikiImageUrl(item);
-            if (currentIndex !== index) return;
-            if (url) {
-                cardImg.onload = () => { if (currentIndex === index) showLoadedImage(url); };
-                cardImg.onerror = () => {
-                    if (currentIndex === index) {
-                        cardImg.classList.remove('loaded-sharp');
-                        cardImgBg.style.opacity = "0";
-                        visualSide.classList.remove('is-loading');
-                    }
-                };
-                cardImg.src = url;
-            } else {
-                visualSide.classList.remove('is-loading');
-            }
-        }
-
-        function preloadUpcomingImages(index) {
-            for (let step = 1; step <= 2; step++) {
-                const nextItem = vocabList[(index + step) % vocabList.length];
-                if (!nextItem || nextItem.customImg) continue;
-                fetchWikiImageUrl(nextItem).then((url) => { if (url) { const preImg = new Image(); preImg.src = url; } });
-            }
+        .visual-side #cardImg.is-flag {
+            width: clamp(124px, 27vw, 196px);
+            height: auto;
+            padding: clamp(6px, 1.2vw, 10px);
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: clamp(10px, 1.8vw, 14px);
         }
 
         function updateReadingSpotlight(elapsedMs, isDone) {
